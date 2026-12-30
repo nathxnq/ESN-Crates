@@ -163,7 +163,15 @@ public final class StaffElement extends JavaPlugin {
         Data d = data(p);
         String name = d.element == null ? "&dMystic Trident" : d.element.title + " Mystic Trident &7(Level " + d.level + ")";
         ItemStack s = item(Material.TRIDENT, "trident_" + (d.element == null ? "none" : d.element.id()), name,
-                "&7Soulbound to " + p.getName(), "&7Right-click, sneak + right-click,", "&7or double right-click", "&8Made by Nathan");
+                "&7Soulbound to " + p.getName(),
+                "&eHOW TO USE",
+                "&fRight-click: &7Use ability 1",
+                "&fSneak + right-click: &7Use ability 2",
+                "&fDouble right-click: &7Use ultimate",
+                "&7Abilities depend on your attached gem.",
+                "&7Higher gem levels increase damage.",
+                "&7Use &f/elements &7for the full ability guide.",
+                "&8Made by Nathan");
         ItemMeta m = s.getItemMeta();
         m.setUnbreakable(true);
         m.getPersistentDataContainer().set(ownerKey, PersistentDataType.STRING, p.getUniqueId().toString());
@@ -242,10 +250,11 @@ public final class StaffElement extends JavaPlugin {
     private static ItemStack of(Material m) { return new ItemStack(m); }
 
     private void registerRecipes() {
-        shaped("mystic_dust", dust(1), new ItemStack[]{
-                null, of(Material.GLOWSTONE_DUST), null,
-                of(Material.REDSTONE), of(Material.AMETHYST_SHARD), of(Material.LAPIS_LAZULI),
-                null, of(Material.GLOWSTONE_DUST), null});
+        // Mystic Dust is deliberately expensive: rare Echo Shard, four Diamonds and four Amethyst Shards.
+        shaped("mystic_dust", dust(2), new ItemStack[]{
+                of(Material.DIAMOND), of(Material.AMETHYST_SHARD), of(Material.DIAMOND),
+                of(Material.AMETHYST_SHARD), of(Material.ECHO_SHARD), of(Material.AMETHYST_SHARD),
+                of(Material.DIAMOND), of(Material.AMETHYST_SHARD), of(Material.DIAMOND)});
         for (Element e : Element.values()) {
             ItemStack in = of(e.ingredient);
             shaped("gem_" + e.id(), gem(e, 1, 0), new ItemStack[]{

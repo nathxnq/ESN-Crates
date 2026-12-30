@@ -1,6 +1,6 @@
 # Staff Element - Made by Nathan
 resource-pack:
-  url: ""   # direct download link to StaffElement-ResourcePack.zip
+  url: "https://raw.githubusercontent.com/nathxnq/ESN-Crates/main/StaffElement-ResourcePack.zip"   # direct Java resource-pack download
   sha1: "2b70d212c079cfb42504e339ab6ef9b519bf3b19"
   required: false
 double-click-ticks: 6
