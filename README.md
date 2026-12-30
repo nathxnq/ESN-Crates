@@ -21,7 +21,7 @@ Geyser does not automatically convert a Java resource pack into a Bedrock resour
 /elements give <player> <fire|water|air|earth|dust|repair1|repair2> [amount]  (op)
 /elements reload  (op)
 
-Craft a gem, hold it and right-click to attach. Right-click, sneak + right-click, or double right-click
+Craft Mystic Dust with 4 Diamonds, 4 Amethyst Shards and 1 Echo Shard (the recipe gives 2 dust). Craft a gem, hold it and right-click to attach. Right-click, sneak + right-click, or double right-click
 with the trident. Right-click a repair shard to repair the attached gem.
 Team allies are players on your scoreboard team.
 Mob drops come from monsters. Void, lava and fire deaths give your dust back on respawn.
