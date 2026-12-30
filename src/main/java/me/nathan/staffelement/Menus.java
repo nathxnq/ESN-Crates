@@ -36,7 +36,7 @@ final class Menus implements Listener {
     }
 
     void main(Player p) {
-        Menu m = create("&5Staff Element &8| By Nathan");
+        Menu m = create("&5Staff Element &8| Guide");
         int slot = 10;
         for (Element e : Element.values()) {
             m.set(slot, plugin.item(Material.HEART_OF_THE_SEA, "gem_" + e.id() + "_3", e.title,
@@ -56,15 +56,18 @@ final class Menus implements Listener {
         Menu m = create(e.title + " Element");
         String[] controls = {"Right-click", "Sneak + right-click", "Double right-click (ultimate)"};
         String[][] about = {
-                {"Launch a burning projectile", "Explode in flames around you", "Call a firestorm where you look"},
-                {"Launch a water projectile", "Heal yourself and team allies", "Send out a wave that pushes"},
-                {"Blast enemies backwards", "Dash forwards", "A tornado that lifts and damages"},
-                {"Throw a rock", "Temporary protection", "Damage and knock back nearby"}};
+                {"Fires a flame projectile at the target. A hit also sets the target on fire.", "Creates a ring of flames around you, damaging and knocking back nearby enemies.", "Targets the block you are looking at and repeatedly calls down bursts of fire and lava around it."},
+                {"Fires a water projectile that damages and pushes the target away.", "Heals you and nearby scoreboard teammates. It does not damage enemies.", "Sends a forward-moving tidal wave that damages and knocks back enemies in its path."},
+                {"Fires a gust that damages and pushes the target backwards.", "Dashes you in the direction you are looking and briefly gives Slow Falling.", "Creates a tornado at the block you are looking at, lifting and damaging nearby enemies."},
+                {"Throws a stone projectile that damages and pushes the target.", "Grants temporary Resistance and Absorption to help you survive incoming damage.", "Creates a series of earthquakes around you, damaging and knocking back nearby enemies."}};
         for (int i = 0; i < 3; i++) {
             String path = "abilities." + e.id() + "." + i;
-            m.set(11 + i * 2, plugin.item(e.ingredient, null, "&e" + e.abilities[i], "&7" + controls[i], "&7" + about[e.ordinal()][i],
-                    "&7Base damage: &c" + plugin.getConfig().getDouble(path + ".damage"),
-                    "&7Cooldown: &b" + plugin.getConfig().getLong(path + ".cooldown") + "s", "&7Stronger at levels 2 and 3"), null);
+            m.set(11 + i * 2, plugin.item(e.ingredient, null, "&e" + e.abilities[i],
+                    "&bHow to use: &f" + controls[i],
+                    "&7" + about[e.ordinal()][i],
+                    "&7Base damage: &c" + plugin.getConfig().getDouble(path + ".damage") + " half-hearts",
+                    "&7Cooldown: &b" + plugin.getConfig().getLong(path + ".cooldown") + " seconds",
+                    "&7Damage increases with gem level (1: 100%, 2: 120%, 3: 140%)."), null);
         }
         m.set(29, plugin.item(Material.GRASS_BLOCK, null, "&aEnvironment boost", "&7" + e.environment,
                 "&7Boosts ability damage, less against players"), null);
@@ -88,7 +91,7 @@ final class Menus implements Listener {
         Menu m = create("&5Recipe: " + id.replace('_', ' '));
         ItemStack[] grid = plugin.recipes.get(id);
         for (int i = 0; i < 9; i++) m.set(3 + i % 3 + i / 3 * 9, grid[i], null);
-        ItemStack result = id.equals("mystic_dust") ? plugin.dust(1)
+        ItemStack result = id.equals("mystic_dust") ? plugin.dust(2)
                 : id.startsWith("repair") ? plugin.repair(id.equals("repair1") ? 1 : 2)
                 : plugin.gem(Element.parse(id.substring(4)), 1, 0);
         m.set(16, result, null);
