@@ -242,10 +242,11 @@ public final class StaffElement extends JavaPlugin {
     private static ItemStack of(Material m) { return new ItemStack(m); }
 
     private void registerRecipes() {
-        shaped("mystic_dust", dust(1), new ItemStack[]{
-                null, of(Material.GLOWSTONE_DUST), null,
-                of(Material.REDSTONE), of(Material.AMETHYST_SHARD), of(Material.LAPIS_LAZULI),
-                null, of(Material.GLOWSTONE_DUST), null});
+        // Mystic Dust is deliberately expensive: rare Echo Shard, four Diamonds and four Amethyst Shards.
+        shaped("mystic_dust", dust(2), new ItemStack[]{
+                of(Material.DIAMOND), of(Material.AMETHYST_SHARD), of(Material.DIAMOND),
+                of(Material.AMETHYST_SHARD), of(Material.ECHO_SHARD), of(Material.AMETHYST_SHARD),
+                of(Material.DIAMOND), of(Material.AMETHYST_SHARD), of(Material.DIAMOND)});
         for (Element e : Element.values()) {
             ItemStack in = of(e.ingredient);
             shaped("gem_" + e.id(), gem(e, 1, 0), new ItemStack[]{
