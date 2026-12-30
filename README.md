@@ -16,6 +16,44 @@ Or run `gradle build` (Gradle 9.2+, JDK 25); the JAR is in build/libs.
 The included `StaffElement-ResourcePack.zip` is a Java Edition resource pack. It contains Java item model definitions and textures for the custom items.
 Geyser does not automatically convert a Java resource pack into a Bedrock resource pack. Bedrock players need a separate Bedrock-format pack and matching Geyser custom-item mappings/definitions. Those Bedrock assets and mappings are not included yet, so the custom Staff Element item appearances are currently Java-only. Do not assume Bedrock visuals are working just because the Java pack URL is configured.
 
+## Ability guide
+
+Get your Mystic Trident automatically when you join. Craft or obtain an elemental gem, hold it and right-click to attach it to your trident. Your trident's abilities are determined by the attached gem.
+
+### Controls
+- **Right-click:** Ability 1.
+- **Sneak + right-click:** Ability 2.
+- **Double right-click:** Ultimate. Double-click within the configured double-click window.
+- **/elements:** Open the element and ability guide.
+- **/elements recipes:** View crafting recipes.
+- **/elements info:** Check your attached element, gem level and XP.
+
+### Fire
+- **Fireball:** Fires a flame projectile; targets hit are set on fire.
+- **Flame Burst:** Damages and knocks back nearby enemies in a ring of fire.
+- **Inferno (ultimate):** Calls repeated fire and lava bursts at the block you are looking at.
+- **Environment boost:** Stronger in the Nether or near lava.
+
+### Water
+- **Water Blast:** Fires a water projectile that damages and pushes its target.
+- **Healing Wave:** Heals you and nearby players on your scoreboard team.
+- **Tidal Wave (ultimate):** Sends a forward-moving wave that damages and knocks back enemies.
+- **Environment boost:** Stronger in water, oceans and rivers.
+
+### Air
+- **Wind Blast:** Fires a gust that damages and pushes its target backwards.
+- **Air Dash:** Launches you in the direction you are looking and briefly grants Slow Falling.
+- **Tornado (ultimate):** Creates a tornado at the block you are looking at, lifting and damaging nearby enemies.
+- **Environment boost:** Stronger at high altitude, in mountain biomes, and during thunderstorms near the world surface.
+
+### Earth
+- **Rock Throw:** Fires a stone projectile that damages and pushes its target.
+- **Stone Shield:** Temporarily grants Resistance and Absorption.
+- **Earthquake (ultimate):** Sends out repeated ground-shaking attacks that damage and knock back nearby enemies.
+- **Environment boost:** Stronger in mountain biomes and deep underground.
+
+Gem levels increase ability damage: level 1 = 100%, level 2 = 120%, level 3 = 140%. Ability cooldowns are shown in the in-game guide. Water's Healing Wave and the defensive/movement abilities do not deal direct damage.
+
 ## Use
 /elements, /elements help|recipes|info
 /elements give <player> <fire|water|air|earth|dust|repair1|repair2> [amount]  (op)
