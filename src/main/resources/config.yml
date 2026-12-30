@@ -1,0 +1,25 @@
+# ESN Systems Crates - Made by Nathan
+# weight = how likely a reward is compared with the others
+# A reward gives an item (material + amount) and/or runs a console command (%player%)
+crates:
+  common:
+    name: "&aCommon Crate"
+    price: 10
+    rewards:
+      iron:    { name: "16 Iron",  material: IRON_INGOT, amount: 16, weight: 50 }
+      gold:    { name: "8 Gold",   material: GOLD_INGOT, amount: 8,  weight: 35 }
+      diamond: { name: "3 Diamonds", material: DIAMOND,  amount: 3,  weight: 15 }
+  rare:
+    name: "&9Rare Crate"
+    price: 25
+    rewards:
+      diamond: { name: "8 Diamonds", material: DIAMOND, amount: 8, weight: 60 }
+      apple:   { name: "Golden Apples", material: GOLDEN_APPLE, amount: 4, weight: 30 }
+      elytra:  { name: "Elytra", material: ELYTRA, amount: 1, weight: 10 }
+  legendary:
+    name: "&6Legendary Crate"
+    price: 64
+    rewards:
+      netherite: { name: "2 Netherite Ingots", material: NETHERITE_INGOT, amount: 2, weight: 50 }
+      totem:     { name: "Totem of Undying", material: TOTEM_OF_UNDYING, amount: 1, weight: 40 }
+      xp:        { name: "30 XP Levels", material: EXPERIENCE_BOTTLE, command: "xp add %player% 30 levels", weight: 10 }

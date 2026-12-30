@@ -1,0 +1,14 @@
+name: ESNCrates
+version: '1.0.0'
+main: me.nathan.esncrates.ESNCrates
+api-version: '26.4'
+author: Nathan
+description: Crates and keys for ESN Systems. Made by Nathan.
+commands:
+  crate:
+    description: Manage ESN crates
+    usage: /crate [shop|give|set|remove|list|reload|rename]
+    aliases: [crates]
+permissions:
+  esncrates.admin:
+    default: op
