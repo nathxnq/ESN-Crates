@@ -1,0 +1,30 @@
+# Staff Element - Made by Nathan
+resource-pack:
+  url: ""   # direct download link to StaffElement-ResourcePack.zip
+  sha1: "2b70d212c079cfb42504e339ab6ef9b519bf3b19"
+  required: false
+double-click-ticks: 6
+level-multiplier: {1: 1.0, 2: 1.2, 3: 1.4}
+environment: {mob-bonus: 1.2, pvp-bonus: 1.1}
+xp: {level2: 100, level3: 250, ability-hit: 2, mob-kill: 8, player-kill: 30}
+mob-dust-chance: 0.08
+death-dust: 2
+pvp-reward-cooldown: 600
+# damage is in half-hearts, cooldown in seconds. 0 = right-click, 1 = sneak, 2 = ultimate
+abilities:
+  fire:
+    0: {damage: 5, cooldown: 4}
+    1: {damage: 6, cooldown: 10}
+    2: {damage: 3, cooldown: 45}
+  water:
+    0: {damage: 5, cooldown: 4}
+    1: {damage: 0, cooldown: 15}
+    2: {damage: 5, cooldown: 35}
+  air:
+    0: {damage: 3, cooldown: 4}
+    1: {damage: 0, cooldown: 8}
+    2: {damage: 2, cooldown: 35}
+  earth:
+    0: {damage: 6, cooldown: 5}
+    1: {damage: 0, cooldown: 20}
+    2: {damage: 6, cooldown: 40}

@@ -1,0 +1,13 @@
+name: StaffElement
+version: '1.0.0'
+main: me.nathan.staffelement.StaffElement
+api-version: '26.4'
+author: Nathan
+description: Four elements and a soulbound Mystic Trident. Made by Nathan.
+commands:
+  elements:
+    description: Staff Element menu
+    usage: /elements [help|recipes|info|give|reload]
+permissions:
+  staffelement.admin:
+    default: op
