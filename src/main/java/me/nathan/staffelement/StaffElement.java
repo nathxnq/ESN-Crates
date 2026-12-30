@@ -163,7 +163,15 @@ public final class StaffElement extends JavaPlugin {
         Data d = data(p);
         String name = d.element == null ? "&dMystic Trident" : d.element.title + " Mystic Trident &7(Level " + d.level + ")";
         ItemStack s = item(Material.TRIDENT, "trident_" + (d.element == null ? "none" : d.element.id()), name,
-                "&7Soulbound to " + p.getName(), "&7Right-click, sneak + right-click,", "&7or double right-click", "&8Made by Nathan");
+                "&7Soulbound to " + p.getName(),
+                "&eHOW TO USE",
+                "&fRight-click: &7Use ability 1",
+                "&fSneak + right-click: &7Use ability 2",
+                "&fDouble right-click: &7Use ultimate",
+                "&7Abilities depend on your attached gem.",
+                "&7Higher gem levels increase damage.",
+                "&7Use &f/elements &7for the full ability guide.",
+                "&8Made by Nathan");
         ItemMeta m = s.getItemMeta();
         m.setUnbreakable(true);
         m.getPersistentDataContainer().set(ownerKey, PersistentDataType.STRING, p.getUniqueId().toString());
